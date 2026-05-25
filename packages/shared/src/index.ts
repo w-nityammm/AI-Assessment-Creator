@@ -39,13 +39,13 @@ export interface IPaperMeta {
 export interface IAssignment {
   _id: string;
   title: string;
-  dueDate: string;
+  dueDate: string | Date;
   questionTypes: IQuestionTypeInput[];
   additionalInstructions?: string;
   fileUrl?: string;
   paperMeta?: IPaperMeta;
   status: AssignmentStatus;
   result?: IGeneratedPaper;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string | Date;
+  updatedAt: string | Date;
 }
