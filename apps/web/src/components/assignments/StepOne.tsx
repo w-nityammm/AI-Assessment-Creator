@@ -83,7 +83,7 @@ export const StepOne = ({ onNext, onBack }: Props) => {
   } = useForm<AssignmentCreateFormInput, undefined, AssignmentCreateFormValues>(
     {
       defaultValues,
-      resolver: zodResolver(assignmentCreateSchema),
+      resolver: zodResolver(assignmentCreateSchema) as any,
       mode: "onSubmit",
     },
   );
