@@ -1,0 +1,8 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "npm install && npm run build -w @vedaai/api"
+
+[deploy]
+startCommand = "npm run start -w @vedaai/api"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
