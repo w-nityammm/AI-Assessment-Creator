@@ -5,6 +5,7 @@ import { createServer } from "http";
 import { Server } from "socket.io";
 import cors from "cors";
 import { connectDB } from "./config/db";
+import { redisReady } from "./config/redis";
 import assignmentRoutes from "./routes/assignment.route";
 import uploadRoutes from "./routes/upload.route";
 import pdfRoutes from "./routes/pdf.route";
@@ -37,11 +38,17 @@ io.on("connection", (socket) => {
 
 app.use(errorHandler);
 
-// Always run the worker in dev (merged from apps/worker)
-void import("./queues/assignmentWorker");
+// Worker is imported inside start() after redisReady resolves (see below)
 
 const start = async () => {
   await connectDB();
+
+  // Wait for Redis to connect (or confirm it is unreachable) before starting the worker.
+  // This prevents the race condition where the worker checks isRedisAvailable() = false
+  // even though the Redis connect event fires milliseconds later.
+  await redisReady;
+  await import("./queues/assignmentWorker");
+
   httpServer.listen(parseInt(env.PORT, 10), "0.0.0.0", () => {
     console.log(`Server running on port ${env.PORT}`);
   });

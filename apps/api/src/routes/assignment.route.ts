@@ -1,6 +1,8 @@
 import { Router, Request, Response } from "express";
 import { Assignment } from "../models/Assignment";
 import { asyncHandler } from "../middlewares/asyncHandler";
+import { generatePaper } from "../services/ai.service";
+import { io } from "../index";
 
 const router = Router();
 
@@ -28,7 +30,26 @@ router.post(
 
     // Lazy import so Redis queue is not touched on GET requests
     const { addGenerationJob } = await import("../queues/assignmentQueue");
-    await addGenerationJob(assignment._id.toString());
+    const queued = await addGenerationJob(assignment._id.toString());
+
+    if (!queued) {
+      // Redis unavailable — process synchronously as a fallback
+      res.status(201).json(assignment);
+      try {
+        await Assignment.findByIdAndUpdate(assignment._id, { status: "processing" });
+        io.to(assignment._id.toString()).emit("job:status", { status: "processing" });
+
+        const result = await generatePaper(assignment);
+
+        await Assignment.findByIdAndUpdate(assignment._id, { status: "done", result });
+        io.to(assignment._id.toString()).emit("job:status", { status: "done", result });
+      } catch (err) {
+        console.error("Sync fallback processing failed:", err);
+        await Assignment.findByIdAndUpdate(assignment._id, { status: "failed" });
+        io.to(assignment._id.toString()).emit("job:status", { status: "failed" });
+      }
+      return;
+    }
 
     res.status(201).json(assignment);
   }),
@@ -83,7 +104,26 @@ router.post(
     }
 
     const { addGenerationJob } = await import("../queues/assignmentQueue");
-    await addGenerationJob(assignment._id.toString());
+    const queued = await addGenerationJob(assignment._id.toString());
+
+    if (!queued) {
+      // Redis unavailable — process synchronously as a fallback
+      res.json(assignment);
+      try {
+        await Assignment.findByIdAndUpdate(assignment._id, { status: "processing" });
+        io.to(assignment._id.toString()).emit("job:status", { status: "processing" });
+
+        const result = await generatePaper(assignment);
+
+        await Assignment.findByIdAndUpdate(assignment._id, { status: "done", result });
+        io.to(assignment._id.toString()).emit("job:status", { status: "done", result });
+      } catch (err) {
+        console.error("Sync fallback regeneration failed:", err);
+        await Assignment.findByIdAndUpdate(assignment._id, { status: "failed" });
+        io.to(assignment._id.toString()).emit("job:status", { status: "failed" });
+      }
+      return;
+    }
 
     res.json(assignment);
   }),
