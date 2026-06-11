@@ -132,8 +132,8 @@ export const Sidebar = () => {
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 overflow-hidden rounded-full">
                 <Image
-                  src="/Avatar.png"
-                  alt="Delhi Public School"
+                  src="/avatar-default.png"
+                  alt="Westfield Academy"
                   width={40}
                   height={40}
                   className="h-full w-full object-cover"
@@ -141,10 +141,10 @@ export const Sidebar = () => {
               </div>
               <div className="min-w-0">
                 <p className="truncate text-[14px] font-semibold leading-snug text-primary">
-                  Delhi Public School
+                  Westfield Academy
                 </p>
                 <p className="truncate text-[12px] leading-snug text-secondary">
-                  Bokaro Steel City
+                  Springfield, IL
                 </p>
               </div>
             </div>

@@ -52,7 +52,7 @@ export const Topbar = () => {
           </button>
           <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full">
             <Image
-              src="/Avatar.png"
+              src="/avatar-default.png"
               alt="User"
               width={36}
               height={36}
@@ -107,14 +107,14 @@ export const Topbar = () => {
           </button>
           <div className="flex items-center gap-3 rounded-full bg-white px-1 py-1">
             <Image
-              src="/Avatar.png"
+              src="/avatar-default.png"
               alt="John Doe"
               width={36}
               height={36}
               className="h-8 w-8 rounded-full object-cover"
             />
             <div className="hidden text-left sm:block">
-              <p className="text-[16px] font-semibold text-primary">John Doe</p>
+              <p className="text-[16px] font-semibold text-primary">Alex Morgan</p>
             </div>
             <ChevronDown size={18} strokeWidth={3} className="text-secondary" />
           </div>
