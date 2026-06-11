@@ -59,15 +59,23 @@ export const Sidebar = () => {
         <div>
           <div className="mb-12 flex items-center gap-2 px-1">
             <Image
-              src="/logo.avif"
-              alt="VedaAI"
+              src="/examai-logo.png"
+              alt="ExamAI"
               width={40}
               height={40}
               priority
-              className="h-10 w-10 object-contain"
+              className="h-10 w-10 object-contain rounded-lg"
             />
-            <span className="text-[28px] font-bold leading-none tracking-tighter text-primary">
-              VedaAI
+            <span
+              className="text-[28px] font-bold leading-none tracking-tighter"
+              style={{
+                background: "linear-gradient(135deg, #111111 40%, #7c3aed)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              ExamAI
             </span>
           </div>
           <Link

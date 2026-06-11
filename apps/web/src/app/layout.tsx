@@ -21,7 +21,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "VedaAI",
+  title: "ExamAI",
   description: "AI Assessment Creator",
 };
 

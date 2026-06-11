@@ -8,9 +8,9 @@
   --color-border-strong: #e5e5e5;
   --color-surface: #ffffff;
   --color-surface-raised: #fafafa;
-  --color-surface-subtle: #e6e6e6;
-  --color-background: #f3f1ee;
-  --color-orange: #ef7d57;
+  --color-surface-subtle: #e8e8ee;
+  --color-background: #f0eff6;
+  --color-orange: #7c3aed;
   --color-danger: #dc2626;
   --color-success: #16a34a;
   --color-success-strong: #166534;
@@ -43,7 +43,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: linear-gradient(180deg, #eeeeee 0%, #dadada 100%);
+  background: linear-gradient(145deg, #edeaf5 0%, #dddae8 100%);
   background-attachment: fixed;
   color: var(--color-primary);
   -webkit-font-smoothing: antialiased;

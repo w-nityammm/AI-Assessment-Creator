@@ -26,15 +26,23 @@ export const Topbar = () => {
       <div className="mx-3 mt-3 flex h-14 items-center justify-between rounded-2xl bg-white px-4 shadow-[0_4px_24px_rgba(0,0,0,0.10)] lg:hidden">
         <div className="flex items-center gap-2">
           <Image
-            src="/logo.avif"
-            alt="VedaAI"
+            src="/examai-logo.png"
+            alt="ExamAI"
             width={32}
             height={32}
             priority
-            className="h-8 w-8 object-contain"
+            className="h-8 w-8 object-contain rounded-md"
           />
-          <span className="text-[20px] font-bold tracking-tighter text-primary">
-            VedaAI
+          <span
+            className="text-[20px] font-bold tracking-tighter"
+            style={{
+              background: "linear-gradient(135deg, #111111 40%, #7c3aed)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
+          >
+            ExamAI
           </span>
         </div>
         <div className="flex items-center gap-1">

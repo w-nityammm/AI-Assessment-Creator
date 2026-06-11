@@ -1,8 +1,8 @@
-# VedaAI Assessment Creator
+# ExamAI Assessment Creator
 
 ---
 
-VedaAI is a modern, enterprise-ready ecosystem designed for educators and institutions. It automates the generation of highly-structured, syllabus-aligned exam papers complete with difficulty distributions, custom question types, and immediate print-ready PDF composition. By offloading resource-heavy generative tasks to a robust Redis-backed queue, the system guarantees low latency, real-time feedback, and high resilience under load.
+ExamAI is a modern, enterprise-ready ecosystem designed for educators and institutions. It automates the generation of highly-structured, syllabus-aligned exam papers complete with difficulty distributions, custom question types, and immediate print-ready PDF composition. By offloading resource-heavy generative tasks to a robust Redis-backed queue, the system guarantees low latency, real-time feedback, and high resilience under load.
 
 ---
 
@@ -21,7 +21,7 @@ VedaAI is a modern, enterprise-ready ecosystem designed for educators and instit
 This project is configured as a multi-workspace monorepo managed under a unified dependency tree. This ensures rapid builds, isolated development scopes, and absolute consistency between backend models and frontend components.
 
 ```
-vedaai/
+eduforge/
 ├── apps/
 │   ├── api/          # Express.js REST Server & Asynchronous Job Consumer
 │   └── web/          # Next.js 16 (App Router) User Dashboard
@@ -74,7 +74,7 @@ Configure these variables to establish communication between services, connect t
 | Environment Variable | Required | Default Value | Purpose |
 | :--- | :--- | :--- | :--- |
 | `PORT` | Optional | `4000` | Network port for the Express backend server. |
-| `MONGO_URI` | **Required** | `mongodb://localhost:27017/vedaai` | Connection string for MongoDB persistence layer. |
+| `MONGO_URI` | **Required** | `mongodb://localhost:27017/eduforge` | Connection string for MongoDB persistence layer. |
 | `REDIS_URL` | **Required** | `redis://localhost:6379` | Cache and BullMQ broker endpoint. |
 | `GROQ_API_KEY` | **Required** | *None* | Authentication token for Groq LLaMA inference engine. |
 | `CLIENT_URL` | Optional | `http://localhost:3000` | Frontend dashboard origin (critical for CORS & Socket.IO). |
@@ -89,7 +89,7 @@ Configure these variables to establish communication between services, connect t
 
 ## Setup & Development Runbook
 
-Follow these steps to launch VedaAI in a local development environment.
+Follow these steps to launch ExamAI in a local development environment.
 
 ### 1. System Requirements
 
@@ -104,8 +104,8 @@ Clone the repository and install the project-wide node modules from the root dir
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/vedaai.git
-cd vedaai
+git clone https://github.com/your-username/eduforge.git
+cd eduforge
 
 # Install root, app, and package dependencies in one command
 npm install
