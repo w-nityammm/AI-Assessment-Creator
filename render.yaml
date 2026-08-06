@@ -4,7 +4,7 @@ services:
     name: vedaai-api
     env: node
     plan: free
-    buildCommand: npm install && npm run build -w @vedaai/api
+    buildCommand: npm install --no-package-lock && npm run build -w @vedaai/api
     startCommand: npm run start -w @vedaai/api
     healthCheckPath: /health
     envVars:
@@ -24,7 +24,7 @@ services:
     name: vedaai-web
     env: node
     plan: free
-    buildCommand: npm install && npm run build -w apps/web
+    buildCommand: npm install --no-package-lock && npm run build -w apps/web
     startCommand: npm run start -w apps/web
     envVars:
       - key: NEXT_PUBLIC_API_URL
