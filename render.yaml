@@ -18,14 +18,3 @@ services:
         sync: false
       - key: CLIENT_URL
         sync: false
-
-  # Next.js Web Client Dashboard
-  - type: web
-    name: vedaai-web
-    env: node
-    plan: free
-    buildCommand: npm install --no-package-lock && npm run build -w apps/web
-    startCommand: npm run start -w apps/web
-    envVars:
-      - key: NEXT_PUBLIC_API_URL
-        sync: false
