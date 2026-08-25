@@ -12,7 +12,7 @@ const envSchema = z.object({
   MONGO_URI: z.string().default("mongodb://localhost:27017/vedaai"),
   REDIS_URL: z.string().default("redis://localhost:6379"),
   GROQ_API_KEY: z.string().min(1, "GROQ_API_KEY is required"),
-  GROQ_MODEL: z.string().default("llama-3.1-8b-instant"),
+  GROQ_MODEL: z.string().default("openai/gpt-oss-120b"),
   CLIENT_URL: z.string().default("http://localhost:3000"),
 });
 
