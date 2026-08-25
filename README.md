@@ -57,7 +57,7 @@ eduforge/
 1.  **Drafting & Dispatch**:
     The educator completes a multi-step wizard. Once submitted, the client sends a `POST` request to the API. The server writes a baseline document in MongoDB (flagged as `pending`), queues a task in Redis via BullMQ, and immediately responds with a success status to keep the UI unblocked.
 2.  **Background Processing**:
-    The worker picks up the job, updating the database status to `processing` and broadcasting a real-time event. The service compiles a tailored prompt incorporating parameters and calls the Groq SDK with LLaMA 3.3.
+    The worker picks up the job, updating the database status to `processing` and broadcasting a real-time event. The service compiles a tailored prompt incorporating parameters and calls the Groq SDK with LLaMA (e.g., `llama-3.1-8b-instant`).
 3.  **Validation & Self-Healing**:
     The LLM response is processed through `jsonrepair` to resolve minor syntax issues (e.g. unescaped quotes or trailing commas) and validated against a strict Zod schema. If the output fails validation, the queue automatically triggers retries with exponential backoff.
 4.  **Completion & Streamed Export**:
@@ -77,6 +77,7 @@ Configure these variables to establish communication between services, connect t
 | `MONGO_URI` | **Required** | `mongodb://localhost:27017/eduforge` | Connection string for MongoDB persistence layer. |
 | `REDIS_URL` | **Required** | `redis://localhost:6379` | Cache and BullMQ broker endpoint. |
 | `GROQ_API_KEY` | **Required** | *None* | Authentication token for Groq LLaMA inference engine. |
+| `GROQ_MODEL` | Optional | `llama-3.1-8b-instant` | Groq model ID used for paper generation. |
 | `CLIENT_URL` | Optional | `http://localhost:3000` | Frontend dashboard origin (critical for CORS & Socket.IO). |
 
 ### Dashboard Environment Variables (`apps/web/.env.local`)

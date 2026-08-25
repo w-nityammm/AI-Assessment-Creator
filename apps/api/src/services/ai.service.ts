@@ -138,7 +138,7 @@ export const generatePaper = async (
   assignment: IAssignmentDocument,
 ): Promise<GeneratedPaperEnriched> => {
   const completion = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
+    model: env.GROQ_MODEL,
     temperature: 0.4,
     max_tokens: 4000,
     response_format: { type: "json_object" },
